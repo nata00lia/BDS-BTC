@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BDS - Bitcoin Wallet</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo">BDS</div>
+</header>
+
+<div class="container">
+  
+  <div class="card">
+    <div class="muted">WALLET BALANCE</div>
+    <div class="balance" id="bal">$0.00</div>
+    <div class="muted" id="assetBal">BTC 0.0 | USDT 0.0</div>
+    <div class="row">
+      <button class="btn" onclick="addFunds()">+ Add Balance</button>
+      <button class="btn2" onclick="openSend()">Send</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Transaction History</h3>
+    <p class="muted">Recent transactions</p>
+    <div id="txList"><span class="muted">No transactions yet.</span></div>
+  </div>
+</div>
+
+<div id="modal">
+  <div id="modalInner">
+    <div class="modalHead">
+      <h3 id="modalTitle">Send</h3>
+      <button class="btn2" onclick="closeSend()">X</button>
+    </div>
+
+    <div id="step1" class="step active">
+      <label>Choose Asset</label>
+      <select id="coin">
+        <option>BTC</option><option>USDT</option><option>ETH</option><option>SOL</option>
+      </select>
+      <button class="btn" onclick="nextStep(2)">Next</button>
+    </div>
+
+    <div id="step2" class="step">
+      <label>Recipient Wallet Address</label>
+      <input id="addr" placeholder="bc1q...">
+      <div class="row"><button class="btn2" onclick="nextStep(1)">Back</button><button class="btn" onclick="nextStep(3)">Next</button></div>
+    </div>
+
+    <div id="step3" class="step">
+      <label>Amount</label>
+      <input id="amt" type="number" placeholder="0.00">
+      <div class="row"><button class="btn2" onclick="nextStep(2)">Back</button><button class="btn" onclick="nextStep(4)">Next</button></div>
+    </div>
+
+    <div id="step4" class="step">
+      <label>Fee / Speed</label>
+      <select id="speed">
+        <option>Priority (Fastest)</option>
+        <option>Rush</option>
+        <option>24hrs (Standard)</option>
+      </select>
+      <div class="row"><button class="btn2" onclick="nextStep(3)">Back</button><button class="btn" onclick="confirmSend()">Send</button></div>
+    </div>
+
+    <div id="step5" class="step">
+      <div id="receipt"></div>
+      <button class="btn" onclick="closeSend()" style="margin-top:15px; width:100%;">Done</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
