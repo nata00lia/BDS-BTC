@@ -1,67 +1,36 @@
-body{font-family:Arial,sans-serif;background:#0f1115;color:#e6e6e6;margin:0}
-header{background:#151821;border-bottom:1px solid #222;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:800;font-size:22px;letter-spacing:1px}
-.badge{background:#f59e0b;color:#000;padding:6px 12px;border-radius:20px;font-weight:700;font-size:12px}
-.container{max-width:900px;margin:24px auto;padding:0 16px}
-.card{background:#1a1e27;border:1px solid #2a2f3e;border-radius:16px;padding:20px;margin-bottom:20px}
-.balance{font-size:42px;font-weight:800;margin:8px 0}
-.muted{color:#9aa0b0;font-size:13px}
-.btn{background:#3b82f6;border:0;color:white;padding:12px 18px;border-radius:10px;font-weight:700;cursor:pointer;margin-right:8px;margin-top:10px}
-.btn2{background:#222938;border:1px solid #333;padding:12px 18px;border-radius:10px;color:#e6e6e6;cursor:pointer;margin-top:10px}
-.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
-input,select{width:100%;background:#0f121a;border:1px solid #2a3042;color:#e6e6e6;padding:12px;border-radius:10px;margin-top:8px}
-label{font-size:13px;color:#aab0c0;margin-top:12px;display:block}
-.tx{border-top:1px solid #252b3b;padding:12px 0;display:flex;justify-content:space-between;align-items:center}
-.tag{background:#1e293b;border:1px solid #334155;padding:3px 8px;border-radius:20px;font-size:11px}
-.warn{background:#fef3c7;color:#92400e;border:1px solid #fcd34d;padding:12px;border-radius:10px;font-size:13px;margin-bottom:16px}
-#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);align-items:center;justify-content:center;padding:16px}
-#modalInner{background:#1a1e27;border:1px solid #2a2f3e;border-radius:16px;padding:20px;max-width:480px;width:100%}
-.step{display:none}
-.step.active{display:block}
-.modalHead{display:flex;justify-content:space-between;align-items:center}
-/* --- NEW: Editable Status + Delete - add to bottom, don't delete old --- */
+* { box-sizing: border-box; font-family: Arial, sans-serif; }
+body { background: #0f121a; color: white; margin: 0; padding: 0; }
+header { background: #151821; padding: 20px; text-align: center; }
+.logo { font-size: 26px; font-weight: 900; letter-spacing: 4px; }
+.badge { background: #f59e0b; color: black; display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; margin-top: 8px; }
+.container { max-width: 900px; margin: 0 auto; padding: 15px; }
+.card { background: #1a1e27; border: 1px solid #2a2f3b; border-radius: 14px; padding: 16px; margin-bottom: 15px; }
+.muted { color: #9aa0b0; font-size: 13px; }
+.balance { font-size: 42px; font-weight: 900; margin: 8px 0; }
+.row { display: flex; gap: 10px; margin-top: 12px; }
+.btn { background: #3b82f6; color: white; border: none; padding: 12px; border-radius: 10px; font-weight: bold; cursor: pointer; flex: 1; }
+.btn2 { background: #222938; color: white; border: 1px solid #333; padding: 12px; border-radius: 10px; font-weight: bold; cursor: pointer; flex: 1; }
+input, select { width: 100%; background: #0f121a; color: white; border: 1px solid #2a2f3b; padding: 12px; border-radius: 10px; margin-top: 8px; }
+label { display: block; margin-top: 12px; font-size: 14px; }
+.tx { background: #151821; border: 1px solid #2a2f3b; border-radius: 12px; padding: 14px; margin-top: 10px; cursor: pointer; }
+.tag { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; margin-top: 8px; }
+.tag.Complete { background: #14532d; color: #22c55e; }
+.tag.Pending { background: #422006; color: #f59e0b; }
+.tag.Declined { background: #450a0a; color: #ef4444; }
+.warn { background: #422006; color: #f59e0b; padding: 10px; border-radius: 10px; font-size: 13px; margin-top: 10px; }
+#modal, #txModal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); z-index: 100; }
+#modalInner, #txModalInner { background: #1a1e27; max-width: 500px; margin: 40px auto; padding: 20px; border-radius: 16px; border: 1px solid #2a2f3b; }
+.step { display: none; } .step.active { display: block; }
+.modalHead { display: flex; justify-content: space-between; align-items: center; }
 
-.tx-status-select {
-  width: 100%;
-  background: #0f121a;
-  color: white;
-  border: 1px solid #2a2f3b;
-  padding: 10px;
-  border-radius: 10px;
-  margin-top: 10px;
-  font-size: 14px;
-}
-
-.tx-status-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 10px;
-}
-
-.status-Complete { color: #22c55e; font-weight: bold; }
-.status-Pending { color: #f59e0b; font-weight: bold; }
-.status-Declined { color: #ef4444; font-weight: bold; }
-
-.delete-tx-btn {
-  background: #ef4444;
-  color: white;
-  border: 0;
-  padding: 10px;
-  border-radius: 10px;
-  width: 100%;
-  margin-top: 10px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.delete-all-btn {
-  background: #222938;
-  color: white;
-  border: 1px solid #333;
-  padding: 10px;
-  border-radius: 10px;
-  width: 100%;
-  margin-top: 10px;
-  cursor: pointer;
-}
+/* Receipt - Coinbase style */
+.receipt-box { background: #000; border-radius: 18px; padding: 30px 15px; text-align: center; }
+.receipt-box .bds-top { font-size: 20px; font-weight: 900; letter-spacing: 4px; }
+.receipt-dot { width: 14px; height: 14px; background: #3b82f6; border-radius: 50%; margin: 22px auto 18px; }
+.receipt-box .you-paid { color: #ccc; font-size: 16px; }
+.receipt-box .receipt-addr { color: #999; font-size: 13px; word-break: break-all; margin-top: 6px; }
+.receipt-amount { font-size: 42px; font-weight: 900; margin: 18px 0 8px; }
+.receipt-meta { color: #666; font-size: 13px; }
+.receipt-id { color: #444; font-size: 12px; margin-top: 28px; }
+.tx-status-select { width: 100%; background: #0f121a; color: white; border: 1px solid #2a2f3b; padding: 10px; border-radius: 10px; margin-top: 10px; }
+.delete-tx-btn { background: #ef4444; color: white; border: 0; padding: 12px; border-radius: 10px; width: 100%; margin-top: 12px; font-weight: bold; cursor: pointer; }
