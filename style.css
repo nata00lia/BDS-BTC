@@ -22,8 +22,6 @@ label { display: block; margin-top: 12px; font-size: 14px; }
 #modalInner, #txModalInner { background: #1a1e27; max-width: 500px; margin: 40px auto; padding: 20px; border-radius: 16px; border: 1px solid #2a2f3b; }
 .step { display: none; } .step.active { display: block; }
 .modalHead { display: flex; justify-content: space-between; align-items: center; }
-
-/* Receipt - Coinbase style */
 .receipt-box { background: #000; border-radius: 18px; padding: 30px 15px; text-align: center; }
 .receipt-box .bds-top { font-size: 20px; font-weight: 900; letter-spacing: 4px; }
 .receipt-dot { width: 14px; height: 14px; background: #3b82f6; border-radius: 50%; margin: 22px auto 18px; }

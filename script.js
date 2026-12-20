@@ -1,11 +1,18 @@
 let txs = JSON.parse(localStorage.getItem('bds_history')) || [];
 let balance = parseFloat(localStorage.getItem('bds_balance')) || 0;
 
+// 1 BTC = $115,000 - change this price if you want
+let BTC_PRICE = 115000;
+
 function saveAll() {
   localStorage.setItem('bds_history', JSON.stringify(txs));
   localStorage.setItem('bds_balance', balance.toString());
   document.getElementById('bal').innerText = '$' + balance.toFixed(2);
+  // FIX: BTC amount from USD balance
+  let btcAmount = balance / BTC_PRICE;
+  document.getElementById('assetBal').innerText = 'BTC ' + btcAmount.toFixed(5) + ' | USDT 0.0';
 }
+
 function openSend() { document.getElementById('modal').style.display = 'block'; nextStep(1); }
 function closeSend() { document.getElementById('modal').style.display = 'none'; }
 function nextStep(n) { document.querySelectorAll('.step').forEach(s => s.classList.remove('active')); document.getElementById('step' + n).classList.add('active'); }
@@ -33,6 +40,12 @@ function confirmSend() {
   nextStep(5);
 }
 
+// FIX: Show first + last of wallet like bc1q...a3f9
+function shortAddr(addr) {
+  if (!addr || addr.length < 10) return addr;
+  return addr.slice(0, 5) + '...' + addr.slice(-4);
+}
+
 function renderTx() {
   let list = document.getElementById('txList');
   if (txs.length === 0) { list.innerHTML = '<span class="muted">No transactions yet.</span>'; return; }
@@ -41,6 +54,7 @@ function renderTx() {
     list.innerHTML += `
       <div class="tx" onclick="openTxDetails('${tx.id}')">
         <div class="row"><b>Sent ${tx.coin}</b><b>$${parseFloat(tx.amt).toLocaleString()}</b></div>
+        <div class="muted">To: ${shortAddr(tx.addr)}</div>
         <div class="muted">${tx.date} • ${tx.speed}</div>
         <div class="tag ${tx.status}">${tx.status}</div>
       </div>`;
