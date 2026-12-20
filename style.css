@@ -19,3 +19,49 @@ label{font-size:13px;color:#aab0c0;margin-top:12px;display:block}
 .step{display:none}
 .step.active{display:block}
 .modalHead{display:flex;justify-content:space-between;align-items:center}
+/* --- NEW: Editable Status + Delete - add to bottom, don't delete old --- */
+
+.tx-status-select {
+  width: 100%;
+  background: #0f121a;
+  color: white;
+  border: 1px solid #2a2f3b;
+  padding: 10px;
+  border-radius: 10px;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.tx-status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.status-Complete { color: #22c55e; font-weight: bold; }
+.status-Pending { color: #f59e0b; font-weight: bold; }
+.status-Declined { color: #ef4444; font-weight: bold; }
+
+.delete-tx-btn {
+  background: #ef4444;
+  color: white;
+  border: 0;
+  padding: 10px;
+  border-radius: 10px;
+  width: 100%;
+  margin-top: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.delete-all-btn {
+  background: #222938;
+  color: white;
+  border: 1px solid #333;
+  padding: 10px;
+  border-radius: 10px;
+  width: 100%;
+  margin-top: 10px;
+  cursor: pointer;
+}
